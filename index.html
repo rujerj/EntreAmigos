@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Bar Tapería Entre Amigos - Tapas caseras andaluzas en el corazón de Huelva. Más de 900 reseñas positivas. Calle Rábida 16, Huelva.">
+<meta name="keywords" content="bar tapas Huelva, tapería Huelva, restaurante Huelva, cocina andaluza, croquetas, gambas ajillo, solomillo whisky">
+<meta property="og:title" content="Bar Tapería Entre Amigos · Huelva">
+<meta property="og:description" content="Tapas caseras andaluzas con sabor de verdad. Ambiente familiar, precios increíbles y más de 900 reseñas positivas.">
+<title>Bar Tapería Entre Amigos · Tapas Caseras · Huelva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --black-soft: #1A1A18;
+    --terracota: #C4623A;
+    --terracota-light: #E8825F;
+    --terracota-dark: #9B4A27;
+    --wood: #8B6544;
+    --wood-light: #BFA07A;
+    --beige: #E8DCC8;
+    --beige-dark: #D4C5A9;
+    --white: #FDFAF4;
+    --gray-soft: #6B6560;
+    --gold: #C9A55A;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--black-soft);
+    overflow-x: hidden;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--terracota); border-radius: 3px; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(253, 250, 244, 0.96);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.08);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  nav.scrolled .nav-logo { color: var(--black-soft); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.875rem; font-weight: 400; letter-spacing: 0.06em;
+    text-transform: uppercase; color: rgba(255,255,255,0.85);
+    text-decoration: none; transition: all 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 1px; background: var(--terracota);
+    transform: scaleX(0); transition: transform 0.3s;
+  }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  nav.scrolled .nav-links a { color: var(--black-soft); }
+  .nav-cta {
+    padding: 0.55rem 1.4rem; border: 1.5px solid rgba(255,255,255,0.6);
+    color: var(--white); font-size: 0.8rem; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none; border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .nav-cta:hover { background: var(--terracota); border-color: var(--terracota); }
+  nav.scrolled .nav-cta { border-color: var(--terracota); color: var(--terracota); }
+  nav.scrolled .nav-cta:hover { background: var(--terracota); color: var(--white); }
+  .nav-burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .nav-burger span { width: 24px; height: 1.5px; background: var(--white); transition: all 0.3s; }
+  nav.scrolled .nav-burger span { background: var(--black-soft); }
+
+  /* ─── HERO ─── */
+  #hero {
+    position: relative; height: 100vh; min-height: 700px;
+    display: flex; align-items: center; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(20,15,10,0.55) 0%, rgba(20,15,10,0.3) 50%, rgba(20,15,10,0.7) 100%),
+      url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1800&q=80') center/cover no-repeat;
+    transform: scale(1.05);
+    transition: transform 8s ease;
+  }
+  #hero.loaded .hero-bg { transform: scale(1); }
+  .hero-content {
+    position: relative; z-index: 2; padding: 0 8%;
+    max-width: 800px;
+    opacity: 0; transform: translateY(30px);
+    animation: fadeUp 1.2s 0.3s forwards;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); font-weight: 400; margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: ''; width: 32px; height: 1px; background: var(--gold); opacity: 0.7;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 700; line-height: 1.05;
+    color: var(--white); margin-bottom: 1.5rem;
+  }
+  .hero-title em { font-style: italic; color: var(--terracota-light); }
+  .hero-subtitle {
+    font-size: 1.05rem; font-weight: 300; line-height: 1.7;
+    color: rgba(255,255,255,0.8); max-width: 520px; margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 0.9rem 2.2rem; background: var(--terracota);
+    color: var(--white); font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none; border-radius: 2px;
+    transition: all 0.3s; border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--terracota-dark); transform: translateY(-1px); }
+  .btn-ghost {
+    padding: 0.9rem 2.2rem; background: transparent;
+    color: var(--white); font-size: 0.85rem; font-weight: 400;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none; border-radius: 2px;
+    border: 1.5px solid rgba(255,255,255,0.5);
+    transition: all 0.3s; cursor: pointer;
+  }
+  .btn-ghost:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+  .hero-stats {
+    position: absolute; bottom: 3rem; right: 8%;
+    display: flex; gap: 3rem; z-index: 2;
+    opacity: 0; animation: fadeUp 1s 1s forwards;
+  }
+  .hero-stat { text-align: right; }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 600; color: var(--white);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6); margin-top: 0.3rem;
+  }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem; z-index: 2;
+  }
+  .hero-scroll span {
+    font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+  .scroll-line {
+    width: 1px; height: 40px; background: rgba(255,255,255,0.3);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* ─── STRIP PROMO ─── */
+  .strip-promo {
+    background: var(--terracota);
+    padding: 1rem 5%; overflow: hidden;
+  }
+  .strip-inner {
+    display: flex; align-items: center; gap: 3rem;
+    animation: marquee 20s linear infinite; white-space: nowrap;
+    width: max-content;
+  }
+  .strip-item {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(255,255,255,0.9); font-weight: 400;
+  }
+  .strip-dot { width: 4px; height: 4px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+
+  /* ─── SECTION STYLES ─── */
+  section { padding: 6rem 8%; }
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--terracota); font-weight: 500; margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-label::before { content: ''; width: 24px; height: 1px; background: var(--terracota); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700; line-height: 1.1; color: var(--black-soft);
+  }
+  .section-title em { font-style: italic; color: var(--terracota); }
+
+  /* ─── HISTORIA ─── */
+  #historia { background: var(--cream); }
+  .historia-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center; margin-top: 4rem;
+  }
+  .historia-img-wrap {
+    position: relative;
+  }
+  .historia-img-main {
+    width: 100%; aspect-ratio: 4/5;
+    object-fit: cover; border-radius: 2px;
+    background: linear-gradient(135deg, #8B6544 0%, #C4623A 100%);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .historia-img-main img { width: 100%; height: 100%; object-fit: cover; }
+  .historia-badge {
+    position: absolute; bottom: -1.5rem; right: -1.5rem;
+    width: 130px; height: 130px; background: var(--terracota);
+    border-radius: 50%; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 1rem;
+  }
+  .historia-badge-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 700; color: var(--white); line-height: 1;
+  }
+  .historia-badge-text {
+    font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: rgba(255,255,255,0.8); margin-top: 0.2rem;
+  }
+  .historia-text { padding-left: 1rem; }
+  .historia-text p {
+    font-size: 1.05rem; line-height: 1.85;
+    color: var(--gray-soft); margin-bottom: 1.5rem; font-weight: 300;
+  }
+  .historia-text p strong { color: var(--black-soft); font-weight: 500; }
+  .historia-pillars {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.5rem; margin-top: 2.5rem;
+  }
+  .pilar {
+    padding: 1.25rem; border-left: 2px solid var(--terracota);
+    background: var(--white);
+  }
+  .pilar-icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+  .pilar-name {
+    font-size: 0.85rem; font-weight: 500; color: var(--black-soft);
+    margin-bottom: 0.25rem;
+  }
+  .pilar-desc { font-size: 0.8rem; color: var(--gray-soft); line-height: 1.5; }
+
+  /* ─── CARTA ─── */
+  #carta { background: var(--white); }
+  .carta-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3.5rem; flex-wrap: wrap; gap: 1.5rem;
+  }
+  .carta-filters {
+    display: flex; gap: 0.5rem; flex-wrap: wrap;
+  }
+  .filter-btn {
+    padding: 0.45rem 1.1rem; border-radius: 50px;
+    font-size: 0.8rem; font-weight: 400; letter-spacing: 0.04em;
+    cursor: pointer; border: 1px solid var(--beige-dark);
+    background: transparent; color: var(--gray-soft);
+    transition: all 0.25s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--terracota); border-color: var(--terracota);
+    color: var(--white);
+  }
+  .platos-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+  }
+  .plato-card {
+    cursor: pointer; overflow: hidden;
+    border-radius: 3px; background: var(--cream);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+  }
+  .plato-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+  .plato-img {
+    width: 100%; aspect-ratio: 1;
+    object-fit: cover; overflow: hidden;
+    display: block; position: relative;
+  }
+  .plato-img-inner {
+    width: 100%; height: 100%;
+    transition: transform 0.5s ease;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+  }
+  .plato-card:hover .plato-img-inner { transform: scale(1.06); }
+  .plato-body { padding: 1.1rem 1.2rem 1.3rem; }
+  .plato-cat {
+    font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--terracota); font-weight: 500; margin-bottom: 0.4rem;
+  }
+  .plato-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 600; color: var(--black-soft);
+    line-height: 1.2; margin-bottom: 0.5rem;
+  }
+  .plato-desc { font-size: 0.8rem; color: var(--gray-soft); line-height: 1.5; }
+  .plato-precio {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 600; color: var(--terracota);
+    margin-top: 0.75rem; display: block;
+  }
+  .plato-badge {
+    position: absolute; top: 0.75rem; right: 0.75rem;
+    background: var(--terracota); color: var(--white);
+    font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.3rem 0.6rem; border-radius: 1px; font-weight: 500;
+  }
+
+  /* ─── GALERÍA ─── */
+  #galeria { background: var(--black-soft); padding: 6rem 0; overflow: hidden; }
+  .galeria-header { padding: 0 8%; margin-bottom: 3rem; }
+  .galeria-header .section-title { color: var(--white); }
+  .galeria-header .section-label { color: var(--gold); }
+  .galeria-header .section-label::before { background: var(--gold); }
+  .galeria-scroll-wrap { overflow: hidden; }
+  .galeria-track {
+    display: flex; gap: 1rem;
+    animation: galleryScroll 30s linear infinite;
+    width: max-content; padding: 0 8%;
+  }
+  .galeria-track:hover { animation-play-state: paused; }
+  .galeria-item {
+    width: 320px; height: 380px; flex-shrink: 0;
+    border-radius: 3px; overflow: hidden;
+    position: relative; cursor: pointer;
+    background: var(--wood);
+  }
+  .galeria-item:nth-child(even) { margin-top: 2rem; }
+  .galeria-item-bg {
+    width: 100%; height: 100%;
+    transition: transform 0.5s ease;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+    background: linear-gradient(135deg, rgba(139,101,68,0.6), rgba(196,98,58,0.6));
+  }
+  .galeria-item:hover .galeria-item-bg { transform: scale(1.06); }
+  .galeria-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+    display: flex; align-items: flex-end; padding: 1.5rem;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .galeria-item:hover .galeria-overlay { opacity: 1; }
+  .galeria-overlay-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; color: var(--white); font-style: italic;
+  }
+
+  /* ─── RESEÑAS ─── */
+  #resenas { background: var(--cream); }
+  .resenas-header { margin-bottom: 1.5rem; }
+  .stars-row {
+    display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;
+  }
+  .star { color: var(--gold); font-size: 1.1rem; }
+  .rating-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem; font-weight: 700; color: var(--black-soft); line-height: 1;
+    margin-right: 0.25rem;
+  }
+  .rating-context { font-size: 0.85rem; color: var(--gray-soft); }
+  .resenas-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .resena-card {
+    background: var(--white); padding: 2rem;
+    border-radius: 3px;
+    border-top: 2px solid var(--terracota);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .resena-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+  .resena-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 1rem; }
+  .resena-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-style: italic; line-height: 1.65;
+    color: var(--black-soft); margin-bottom: 1.5rem;
+  }
+  .resena-author { display: flex; align-items: center; gap: 0.75rem; }
+  .resena-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--terracota); color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 500; flex-shrink: 0;
+  }
+  .resena-name { font-size: 0.9rem; font-weight: 500; color: var(--black-soft); }
+  .resena-date { font-size: 0.75rem; color: var(--gray-soft); }
+  .resenas-cta { text-align: center; margin-top: 3rem; }
+  .resenas-cta p { font-size: 0.85rem; color: var(--gray-soft); margin-bottom: 1rem; }
+
+  /* ─── RESERVAR ─── */
+  #reservar {
+    background: linear-gradient(135deg, var(--black-soft) 0%, #2A1F18 100%);
+    position: relative; overflow: hidden;
+  }
+  #reservar::before {
+    content: ''; position: absolute; top: -50%; right: -10%;
+    width: 600px; height: 600px; border-radius: 50%;
+    border: 1px solid rgba(196,98,58,0.15);
+    pointer-events: none;
+  }
+  #reservar::after {
+    content: ''; position: absolute; bottom: -30%; right: 5%;
+    width: 300px; height: 300px; border-radius: 50%;
+    border: 1px solid rgba(201,165,90,0.1);
+    pointer-events: none;
+  }
+  .reservar-grid {
+    display: grid; grid-template-columns: 1.2fr 1fr;
+    gap: 6rem; align-items: center; position: relative; z-index: 1;
+  }
+  .reservar-text .section-label { color: var(--gold); }
+  .reservar-text .section-label::before { background: var(--gold); }
+  .reservar-text .section-title { color: var(--white); margin-bottom: 1.5rem; }
+  .reservar-text p { font-size: 1rem; color: rgba(255,255,255,0.65); line-height: 1.75; margin-bottom: 2.5rem; font-weight: 300; }
+  .horarios { display: flex; flex-direction: column; gap: 0.75rem; }
+  .horario-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-size: 0.9rem;
+  }
+  .horario-dia { color: rgba(255,255,255,0.6); font-weight: 300; }
+  .horario-hora { color: var(--white); font-weight: 500; }
+  .reservar-form {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px; padding: 2.5rem;
+  }
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; color: var(--white); margin-bottom: 2rem;
+    font-style: italic;
+  }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); display: block; margin-bottom: 0.5rem; }
+  .form-input {
+    width: 100%; padding: 0.85rem 1rem;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 2px; color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    transition: border-color 0.3s;
+    outline: none;
+  }
+  .form-input:focus { border-color: var(--terracota); }
+  .form-input option { background: #2A1F18; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-submit {
+    width: 100%; padding: 1rem;
+    background: var(--terracota);
+    color: var(--white); font-size: 0.85rem;
+    font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    border: none; border-radius: 2px; cursor: pointer;
+    transition: all 0.3s; margin-top: 0.5rem;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .form-submit:hover { background: var(--terracota-dark); }
+
+  /* ─── MAPA ─── */
+  #contacto { background: var(--white); padding: 6rem 8%; }
+  .contacto-grid {
+    display: grid; grid-template-columns: 1fr 1.2fr;
+    gap: 5rem; align-items: start; margin-top: 3.5rem;
+  }
+  .contacto-info { display: flex; flex-direction: column; gap: 2rem; }
+  .info-item { display: flex; gap: 1.25rem; }
+  .info-icon {
+    width: 44px; height: 44px; background: var(--terracota);
+    border-radius: 2px; display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0; color: var(--white);
+  }
+  .info-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--terracota); margin-bottom: 0.25rem; }
+  .info-value { font-size: 0.95rem; color: var(--black-soft); line-height: 1.5; }
+  .mapa-container {
+    border-radius: 3px; overflow: hidden; height: 380px;
+    background: var(--cream); position: relative;
+  }
+  .mapa-container iframe {
+    width: 100%; height: 100%; border: none;
+  }
+  .mapa-overlay {
+    position: absolute; bottom: 1rem; left: 1rem;
+    background: var(--white); padding: 0.75rem 1rem;
+    border-radius: 2px; box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .mapa-overlay-text { font-size: 0.8rem; font-weight: 500; color: var(--black-soft); }
+  .social-links { display: flex; gap: 1rem; margin-top: 1rem; }
+  .social-btn {
+    padding: 0.6rem 1.25rem; border: 1px solid var(--beige-dark);
+    font-size: 0.8rem; color: var(--black-soft); text-decoration: none;
+    border-radius: 50px; transition: all 0.3s; display: flex; align-items: center; gap: 0.5rem;
+  }
+  .social-btn:hover { background: var(--terracota); color: var(--white); border-color: var(--terracota); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black-soft); padding: 4rem 8% 2rem;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 4rem; margin-bottom: 3rem;
+    padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-brand {}
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700; color: var(--white);
+    margin-bottom: 1rem; display: block;
+  }
+  .footer-tagline { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.6; max-width: 280px; margin-bottom: 1.5rem; }
+  .footer-socials { display: flex; gap: 0.75rem; }
+  .footer-social {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.5); font-size: 0.8rem;
+    text-decoration: none; transition: all 0.3s;
+  }
+  .footer-social:hover { border-color: var(--terracota); color: var(--terracota); }
+  .footer-col-title {
+    font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4); margin-bottom: 1.25rem; font-weight: 500;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+  .footer-links a {
+    font-size: 0.88rem; color: rgba(255,255,255,0.6);
+    text-decoration: none; transition: color 0.25s;
+  }
+  .footer-links a:hover { color: var(--terracota); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
+  .footer-made { font-size: 0.75rem; color: rgba(255,255,255,0.25); }
+
+  /* ─── WHATSAPP BTN ─── */
+  .whatsapp-btn {
+    position: fixed; bottom: 2rem; right: 2rem;
+    width: 58px; height: 58px; border-radius: 50%;
+    background: #25D366; color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    z-index: 999; transition: all 0.3s;
+    animation: waBounce 3s ease-in-out infinite;
+  }
+  .whatsapp-btn:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.5); }
+  .whatsapp-tooltip {
+    position: absolute; right: calc(100% + 12px); top: 50%; transform: translateY(-50%);
+    background: var(--black-soft); color: var(--white);
+    font-size: 0.75rem; white-space: nowrap; padding: 0.4rem 0.75rem;
+    border-radius: 3px; opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .whatsapp-btn:hover .whatsapp-tooltip { opacity: 1; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { transform: scaleY(1); opacity: 0.3; }
+    50% { transform: scaleY(0.6); opacity: 1; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes galleryScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes waBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ─── MOBILE NAV MENU ─── */
+  .nav-mobile-menu {
+    display: none; position: fixed; inset: 0;
+    background: var(--black-soft); z-index: 999;
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: 2rem;
+  }
+  .nav-mobile-menu.open { display: flex; }
+  .nav-mobile-menu a {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: var(--white); text-decoration: none;
+    font-weight: 400; transition: color 0.3s;
+  }
+  .nav-mobile-menu a:hover { color: var(--terracota); }
+  .menu-close {
+    position: absolute; top: 1.5rem; right: 2rem;
+    background: none; border: none; color: var(--white);
+    font-size: 2rem; cursor: pointer;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .platos-grid { grid-template-columns: repeat(3, 1fr); }
+    .reservar-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .historia-grid { gap: 3rem; }
+  }
+  @media (max-width: 768px) {
+    section { padding: 4rem 6%; }
+    .nav-links, .nav-cta { display: none; }
+    .nav-burger { display: flex; }
+    .historia-grid { grid-template-columns: 1fr; }
+    .historia-img-wrap { display: none; }
+    .historia-pillars { grid-template-columns: 1fr; }
+    .platos-grid { grid-template-columns: repeat(2, 1fr); }
+    .resenas-grid { grid-template-columns: 1fr; }
+    .contacto-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-stats { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
+  @media (max-width: 480px) {
+    .platos-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Entre Amigos</a>
+  <ul class="nav-links">
+    <li><a href="#historia">Nuestra historia</a></li>
+    <li><a href="#carta">La carta</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#resenas">Opiniones</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#reservar" class="nav-cta">Reservar mesa</a>
+  <div class="nav-burger" id="burger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="nav-mobile-menu" id="mobileMenu">
+  <button class="menu-close" onclick="toggleMenu()">✕</button>
+  <a href="#historia" onclick="toggleMenu()">Historia</a>
+  <a href="#carta" onclick="toggleMenu()">La Carta</a>
+  <a href="#galeria" onclick="toggleMenu()">Galería</a>
+  <a href="#resenas" onclick="toggleMenu()">Opiniones</a>
+  <a href="#reservar" onclick="toggleMenu()">Reservar</a>
+  <a href="#contacto" onclick="toggleMenu()">Contacto</a>
+</div>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Desde el corazón de Huelva</div>
+    <h1 class="hero-title">
+      Tapas de<br>
+      <em>verdad.</em><br>
+      Entre amigos.
+    </h1>
+    <p class="hero-subtitle">
+      Cocina andaluza casera con el sabor de siempre. Un lugar donde el tiempo se detiene, los vinos corren y las tapas son el pretexto perfecto.
+    </p>
+    <div class="hero-actions">
+      <a href="#reservar" class="btn-primary">Reservar mesa</a>
+      <a href="#carta" class="btn-ghost">Ver la carta</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">900+</div>
+      <div class="hero-stat-label">Reseñas positivas</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">4.5★</div>
+      <div class="hero-stat-label">Valoración media</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">10+</div>
+      <div class="hero-stat-label">Años en Huelva</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Descubrir</span>
+  </div>
+</section>
+
+<!-- ─── STRIP ─── -->
+<div class="strip-promo">
+  <div class="strip-inner" id="strip">
+    <span class="strip-item"><span class="strip-dot"></span> Croquetas de jamón artesanas</span>
+    <span class="strip-item"><span class="strip-dot"></span> Gambas al ajillo de Huelva</span>
+    <span class="strip-item"><span class="strip-dot"></span> Terraza exterior</span>
+    <span class="strip-item"><span class="strip-dot"></span> +900 reseñas 5 estrellas</span>
+    <span class="strip-item"><span class="strip-dot"></span> Solomillo al whisky</span>
+    <span class="strip-item"><span class="strip-dot"></span> Cocina casera andaluza</span>
+    <span class="strip-item"><span class="strip-dot"></span> Croquetas de jamón artesanas</span>
+    <span class="strip-item"><span class="strip-dot"></span> Gambas al ajillo de Huelva</span>
+    <span class="strip-item"><span class="strip-dot"></span> Terraza exterior</span>
+    <span class="strip-item"><span class="strip-dot"></span> +900 reseñas 5 estrellas</span>
+    <span class="strip-item"><span class="strip-dot"></span> Solomillo al whisky</span>
+    <span class="strip-item"><span class="strip-dot"></span> Cocina casera andaluza</span>
+  </div>
+</div>
+
+<!-- ─── HISTORIA ─── -->
+<section id="historia">
+  <div class="historia-grid">
+    <div class="historia-img-wrap reveal">
+      <div class="historia-img-main" style="background: linear-gradient(145deg,#7A5234 0%,#C4623A 60%,#8B6544 100%); border-radius:2px;">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Interior del Bar Entre Amigos" style="width:100%;height:100%;object-fit:cover;border-radius:2px;">
+      </div>
+      <div class="historia-badge">
+        <div class="historia-badge-num">10+</div>
+        <div class="historia-badge-text">años sirviendo</div>
+      </div>
+    </div>
+
+    <div class="historia-text">
+      <div class="section-label reveal">Nuestra historia</div>
+      <h2 class="section-title reveal reveal-delay-1">Un rincón <em>auténtico</em><br>de Huelva</h2>
+      <p class="reveal reveal-delay-2" style="margin-top:1.5rem;">
+        <strong>Bar Tapería Entre Amigos</strong> nació con una sola idea en mente: crear el espacio que le faltaba a Huelva. Un bar donde la cocina andaluza de siempre se sirva con orgullo, donde el precio no sea una excusa y donde cada cliente salga sintiéndose en casa.
+      </p>
+      <p class="reveal reveal-delay-3">
+        Llevamos más de una década en el corazón de Huelva, en la <strong>Calle Rábida</strong>, y lo que empezó como un sueño familiar se ha convertido en uno de los bares con <strong>más de 900 reseñas positivas</strong> de la ciudad. Eso no se compra. Eso se gana tapa a tapa.
+      </p>
+
+      <div class="historia-pillars">
+        <div class="pilar reveal">
+          <div class="pilar-icon">🫶</div>
+          <div class="pilar-name">Ambiente familiar</div>
+          <div class="pilar-desc">Un lugar para compartir, sin prisas y con alegría</div>
+        </div>
+        <div class="pilar reveal reveal-delay-1">
+          <div class="pilar-icon">🍳</div>
+          <div class="pilar-name">Cocina casera</div>
+          <div class="pilar-desc">Recetas de siempre, ingredientes locales de calidad</div>
+        </div>
+        <div class="pilar reveal reveal-delay-2">
+          <div class="pilar-icon">💰</div>
+          <div class="pilar-name">Precio justo</div>
+          <div class="pilar-desc">Calidad excepcional a precios que sorprenden</div>
+        </div>
+        <div class="pilar reveal reveal-delay-3">
+          <div class="pilar-icon">🌿</div>
+          <div class="pilar-name">Terraza exterior</div>
+          <div class="pilar-desc">Disfruta del clima andaluz con tus tapas favoritas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CARTA ─── -->
+<section id="carta">
+  <div class="carta-header">
+    <div>
+      <div class="section-label reveal">Nuestros platos</div>
+      <h2 class="section-title reveal reveal-delay-1">La <em>carta</em></h2>
+    </div>
+    <div class="carta-filters reveal">
+      <button class="filter-btn active" onclick="filterPlatos('todos', this)">Todos</button>
+      <button class="filter-btn" onclick="filterPlatos('tapas', this)">Tapas</button>
+      <button class="filter-btn" onclick="filterPlatos('carnes', this)">Carnes</button>
+      <button class="filter-btn" onclick="filterPlatos('fritos', this)">Fritos</button>
+      <button class="filter-btn" onclick="filterPlatos('especiales', this)">Especiales</button>
+    </div>
+  </div>
+
+  <div class="platos-grid" id="platosGrid">
+    <div class="plato-card" data-cat="tapas">
+      <div class="plato-badge">⭐ Más pedido</div>
+      <div class="plato-img"><div class="plato-img-inner" style="background:linear-gradient(135deg,#8B4513,#C4623A)">🫙</div></div>
+      <div class="plato-body">
+        <div class="plato-cat">Tapas clásicas</div>
+        <div class="plato-name">Croquetas de jamón</div>
+        <div class="plato-desc">Bechamel cremosa con jamón ibérico de Huelva. Crujientes por fuera, fundentes por dentro.</div>
+        <span class="plato-precio">6,50 €</span>
+      </div>
+    </div>
+
+    <div class="plato-card" data-cat="tapas">
+      <div class="plato-img"><div class="plato-img-inner" style="background:linear-gradient(135deg,#8B8000,#DAA520)">🥚</div></div>
+      <div class="plato-body">
+        <div class="plato-cat">Tapas clásicas</div>
+        <div class="plato-name">Huevos rotos con jamón</div>
+        <div class="plato-desc">Patatas fritas con huevo a baja temperatura y viruta de jamón ibérico.</div>
+        <span class="plato-precio">8,90 €</span>
+      </div>
+    </div>
+
+    <div class="plato-card" data-cat="tapas">
+      <div class="plato-badge">🔥 Top</div>
+      <div class="plato-img"><div class="plato-img-inner" style="background:linear-gradient(135deg,#C4623A,#FF8C54)">🍤</div></div>
+      <div class="plato-body">
+        <div class="plato-cat">Del mar</div>
+        <div class="plato-name">Gambas al ajillo</div>
+        <div class="plato-desc">Gambas frescas de Huelva, aceite de oliva virgen extra, ajo y guindilla.</div>
+        <span class="plato-precio">9,50 €</span>
+      </div>
+    </div>
+
+    <div class="plato-card" data-cat="carnes">
+      <div class="plato-img"><div class="plato-img-inner" style="background:linear-gradient(135deg,#5C3D2E,#8B4513)">🥩</div></div>
+      <div class="plato-body">
+        <div class="plato-cat">Carnes</div>
+        <div class="plato-name">Solomillo al whisky</div>
+        <div class="plato-desc">Solomillo de ternera con salsa de whisky, patatas al horno y guarnición.</div>
+        <span class="plato-precio">12,50 €</span>
+      </div>
+    </div>
+
+    <div class="plato-card" data-cat="fritos">
+      <div class="plato-img"><div class="plato-img-inner" style="background:linear-gradient(135deg,#B8860B,#DAA520)">🌯</div></div>
+      <div class="plato-body">
+        <div class="plato-cat">Fritos andaluces</div>
+        <div class="plato-name">Flamenquín de chorizo</div>
+        <div class="plato-desc">Clásico cordobés: lomo de cerdo enrollado con chorizo, empanado y frito.</div>
+        <span class="plato-precio">7,90 €</span>
+      </div>
+    </div>
+
+    <div class="plato-card" data-cat="especiales">
+      <div class="plato-img"><div class="plato-img-inner" style="background:linear-gradient(135deg,#4A0E0E,#8B2020)">🍔</div></div>
+      <div class="plato-body">
+        <div class="plato-cat">Especiales</div>
+        <div class="plato-name">Mini hamburguesas</div>
+        <div class="plato-desc">Trío de sliders caseros con carne de ternera, queso cheddar y salsa de la casa.</div>
+        <span class="plato-precio">8,50 €</span>
+      </div>
+    </div>
+
+    <div class="plato-card" data-cat="especiales">
+      <div class="plato-badge">🦑 Especial</div>
+      <div class="plato-img"><div class="plato-img-inner" style="background:linear-gradient(135deg,#1A3A4A,#2D6A8A)">🦑</div></div>
+      <div class="plato-body">
+        <div class="plato-cat">Recetas de autor</div>
+        <div class="plato-name">Albóndigas de choco</div>
+        <div class="plato-desc">Choco fresco de la lonja en albóndigas con salsa marinera y tinta de calamar.</div>
+        <span class="plato-precio">9,90 €</span>
+      </div>
+    </div>
+
+    <div class="plato-card" data-cat="tapas">
+      <div class="plato-img"><div class="plato-img-inner" style="background:linear-gradient(135deg,#8B2020,#C0392B)">🥔</div></div>
+      <div class="plato-body">
+        <div class="plato-cat">Tapas clásicas</div>
+        <div class="plato-name">Patatas bravas</div>
+        <div class="plato-desc">Patatas al estilo andaluz: crujientes, con salsa brava casera y alioli suave.</div>
+        <span class="plato-precio">4,50 €</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:3rem;" class="reveal">
+    <p style="font-size:0.9rem; color:var(--gray-soft); margin-bottom:1.25rem;">¿Quieres ver toda la carta? La tenemos disponible en digital.</p>
+    <a href="#reservar" class="btn-primary" style="display:inline-block;">Ver carta completa</a>
+  </div>
+</section>
+
+<!-- ─── GALERÍA ─── -->
+<section id="galeria" style="padding: 6rem 0;">
+  <div class="galeria-header">
+    <div class="section-label reveal" style="color:var(--gold);">Galería</div>
+    <h2 class="section-title reveal reveal-delay-1" style="color:var(--white);">El ambiente <em style="color:var(--terracota-light);">Entre Amigos</em></h2>
+    <p class="reveal reveal-delay-2" style="color:rgba(255,255,255,0.5); font-size:0.9rem; margin-top:0.75rem; font-weight:300;">Síguenos en Instagram @entreAmigosHuelva</p>
+  </div>
+  <div class="galeria-scroll-wrap">
+    <div class="galeria-track" id="galeriaTrack">
+      <!-- Items duplicados para loop infinito -->
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=400&q=80" alt="Tapas" style="width:100%;height:100%;object-fit:cover;">
+        <div class="galeria-overlay"><span class="galeria-overlay-text">Las mejores croquetas</span></div>
+      </div>
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&q=80" alt="Bar" style="width:100%;height:100%;object-fit:cover;">
+        <div class="galeria-overlay"><span class="galeria-overlay-text">Ambiente de siempre</span></div>
+      </div>
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&q=80" alt="Cocina" style="width:100%;height:100%;object-fit:cover;">
+        <div class="galeria-overlay"><span class="galeria-overlay-text">Cocina con alma</span></div>
+      </div>
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1567521464027-f127ff144326?w=400&q=80" alt="Gambas" style="width:100%;height:100%;object-fit:cover;">
+        <div class="galeria-overlay"><span class="galeria-overlay-text">Gambas al ajillo</span></div>
+      </div>
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80" alt="Platos" style="width:100%;height:100%;object-fit:cover;">
+        <div class="galeria-overlay"><span class="galeria-overlay-text">Platos que enamoran</span></div>
+      </div>
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=400&q=80" alt="Patatas bravas" style="width:100%;height:100%;object-fit:cover;">
+        <div class="galeria-overlay"><span class="galeria-overlay-text">Patatas bravas</span></div>
+      </div>
+      <!-- Duplicado para loop -->
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=400&q=80" alt="Tapas" style="width:100%;height:100%;object-fit:cover;">
+        <div class="galeria-overlay"><span class="galeria-overlay-text">Las mejores croquetas</span></div>
+      </div>
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&q=80" alt="Bar" style="width:100%;height:100%;object-fit:cover;">
+        <div class="galeria-overlay"><span class="galeria-overlay-text">Ambiente de siempre</span></div>
+      </div>
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&q=80" alt="Cocina" style="width:100%;height:100%;object-fit:cover;">
+        <div class="galeria-overlay"><span class="galeria-overlay-text">Cocina con alma</span></div>
+      </div>
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1567521464027-f127ff144326?w=400&q=80" alt="Gambas" style="width:100%;height:100%;object-fit:cover;">
+        <div class="galeria-overlay"><span class="galeria-overlay-text">Gambas al ajillo</span></div>
+      </div>
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80" alt="Platos" style="width:100%;height:100%;object-fit:cover;">
+        <div class="galeria-overlay"><span class="galeria-overlay-text">Platos que enamoran</span></div>
+      </div>
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=400&q=80" alt="Patatas bravas" style="width:100%;height:100%;object-fit:cover;">
+        <div class="galeria-overlay"><span class="galeria-overlay-text">Patatas bravas</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── RESEÑAS ─── -->
+<section id="resenas">
+  <div class="resenas-header">
+    <div class="section-label reveal">Opiniones</div>
+    <div style="display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap; margin-top:1rem;" class="reveal reveal-delay-1">
+      <div>
+        <span class="rating-big">4.5</span>
+        <span style="font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--gray-soft);">/5</span>
+      </div>
+      <div>
+        <div class="stars-row">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          <span class="star">★</span><span class="star" style="opacity:0.4">★</span>
+        </div>
+        <p class="rating-context">Basado en más de <strong>900 reseñas</strong> en Google Maps</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="resenas-grid">
+    <div class="resena-card reveal">
+      <div class="resena-stars">★★★★★</div>
+      <p class="resena-text">"Las croquetas de jamón son de las mejores que he probado en Huelva. La bechamel perfecta y el jamón de verdad. Repetí tres veces en la misma semana."</p>
+      <div class="resena-author">
+        <div class="resena-avatar">MG</div>
+        <div>
+          <div class="resena-name">María González</div>
+          <div class="resena-date">Google · hace 2 semanas</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="resena-card reveal reveal-delay-1">
+      <div class="resena-stars">★★★★★</div>
+      <p class="resena-text">"Relación calidad-precio imposible de superar. Vinimos con toda la familia, pedimos de todo y salimos llenos y felices. El solomillo al whisky, espectacular."</p>
+      <div class="resena-author">
+        <div class="resena-avatar">PR</div>
+        <div>
+          <div class="resena-name">Pablo Romero</div>
+          <div class="resena-date">Google · hace 1 mes</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="resena-card reveal reveal-delay-2">
+      <div class="resena-stars">★★★★★</div>
+      <p class="resena-text">"Ambiente genial, el personal súper amable y rápido. Las albóndigas de choco son una pasada, nunca había probado algo así. Ya tenemos bar de tapas fijo en Huelva."</p>
+      <div class="resena-author">
+        <div class="resena-avatar">AL</div>
+        <div>
+          <div class="resena-name">Ana Luisa Martín</div>
+          <div class="resena-date">Google · hace 3 semanas</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="resena-card reveal">
+      <div class="resena-stars">★★★★★</div>
+      <p class="resena-text">"Los huevos rotos son una obra maestra. Patatas en su punto, huevo perfecto y jamón de categoría. No sé cómo pueden mantener ese precio con esa calidad."</p>
+      <div class="resena-author">
+        <div class="resena-avatar">JM</div>
+        <div>
+          <div class="resena-name">Javier Morales</div>
+          <div class="resena-date">Google · hace 5 días</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="resena-card reveal reveal-delay-1">
+      <div class="resena-stars">★★★★☆</div>
+      <p class="resena-text">"Vengo siempre que paso por Huelva. La terraza en verano es una maravilla. Tapas generosas, servicio atento. El flamenquín de chorizo no lo encontrarás mejor en la provincia."</p>
+      <div class="resena-author">
+        <div class="resena-avatar">CF</div>
+        <div>
+          <div class="resena-name">Carmen Flores</div>
+          <div class="resena-date">Google · hace 2 meses</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="resena-card reveal reveal-delay-2">
+      <div class="resena-stars">★★★★★</div>
+      <p class="resena-text">"Perfecto para ir con amigos. Pedimos para compartir y fue una experiencia increíble. El ambiente es exactamente lo que un bar de tapas debe ser: auténtico y cercano."</p>
+      <div class="resena-author">
+        <div class="resena-avatar">DS</div>
+        <div>
+          <div class="resena-name">David Sánchez</div>
+          <div class="resena-date">Google · hace 1 semana</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="resenas-cta reveal">
+    <p>¿Has visitado Entre Amigos? Comparte tu experiencia</p>
+    <a href="https://maps.google.com" target="_blank" class="btn-primary" style="display:inline-block;">Dejar una reseña en Google</a>
+  </div>
+</section>
+
+<!-- ─── RESERVAR ─── -->
+<section id="reservar">
+  <div class="reservar-grid">
+    <div class="reservar-text">
+      <div class="section-label">Reservas</div>
+      <h2 class="section-title">Reserva tu <em>mesa</em></h2>
+      <p>Asegura tu sitio y ven a disfrutar de la auténtica cocina andaluza. Ideal para celebraciones, reuniones de empresa o simplemente para una noche entre amigos.</p>
+
+      <div class="horarios">
+        <div class="horario-item">
+          <span class="horario-dia">Lunes — Jueves</span>
+          <span class="horario-hora">13:00 – 16:00 · 20:00 – 00:00</span>
+        </div>
+        <div class="horario-item">
+          <span class="horario-dia">Viernes</span>
+          <span class="horario-hora">13:00 – 16:30 · 20:00 – 01:00</span>
+        </div>
+        <div class="horario-item">
+          <span class="horario-dia">Sábado</span>
+          <span class="horario-hora">12:30 – 17:00 · 19:30 – 01:30</span>
+        </div>
+        <div class="horario-item">
+          <span class="horario-dia">Domingo</span>
+          <span class="horario-hora">12:30 – 17:30 · Cerrado noche</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="reservar-form">
+      <p class="form-title">¿Cuándo venís?</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Nombre</label>
+          <input type="text" class="form-input" placeholder="Tu nombre">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Teléfono</label>
+          <input type="tel" class="form-input" placeholder="+34 600 000 000">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Fecha</label>
+          <input type="date" class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Hora</label>
+          <select class="form-input">
+            <option value="">Selecciona...</option>
+            <option>13:00</option><option>13:30</option>
+            <option>14:00</option><option>14:30</option>
+            <option>20:00</option><option>20:30</option>
+            <option>21:00</option><option>21:30</option>
+            <option>22:00</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Número de personas</label>
+        <select class="form-input">
+          <option>1 persona</option><option>2 personas</option>
+          <option>3 personas</option><option>4 personas</option>
+          <option>5–6 personas</option><option>7–8 personas</option>
+          <option>Grupo grande (9+)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Notas (opcional)</label>
+        <input type="text" class="form-input" placeholder="Alergias, celebraciones...">
+      </div>
+      <button class="form-submit" onclick="handleReserva()">Confirmar reserva →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACTO ─── -->
+<section id="contacto">
+  <div class="section-label reveal">Encuéntranos</div>
+  <h2 class="section-title reveal reveal-delay-1">Estamos en el <em>corazón</em> de Huelva</h2>
+
+  <div class="contacto-grid" style="margin-top:3rem;">
+    <div class="contacto-info">
+      <div class="info-item reveal">
+        <div class="info-icon">📍</div>
+        <div>
+          <div class="info-label">Dirección</div>
+          <div class="info-value">Calle Rábida, 16<br>Vázquez López, 21<br>21001 Huelva, España</div>
+        </div>
+      </div>
+      <div class="info-item reveal reveal-delay-1">
+        <div class="info-icon">📞</div>
+        <div>
+          <div class="info-label">Teléfono</div>
+          <div class="info-value"><a href="tel:+34600000000" style="color:inherit; text-decoration:none;">+34 600 000 000</a></div>
+        </div>
+      </div>
+      <div class="info-item reveal reveal-delay-2">
+        <div class="info-icon">✉️</div>
+        <div>
+          <div class="info-label">Email</div>
+          <div class="info-value"><a href="mailto:hola@entreamisgoshuelva.es" style="color:inherit; text-decoration:none;">hola@entreamisgoshuelva.es</a></div>
+        </div>
+      </div>
+      <div class="info-item reveal reveal-delay-3">
+        <div class="info-icon">🕐</div>
+        <div>
+          <div class="info-label">Horario general</div>
+          <div class="info-value">Todos los días · 13:00 – 16:30<br>Noche Lu–Sa · 20:00 – 01:30</div>
+        </div>
+      </div>
+
+      <div class="social-links reveal">
+        <a href="#" class="social-btn">📸 Instagram</a>
+        <a href="#" class="social-btn">📘 Facebook</a>
+        <a href="https://wa.me/34600000000" class="social-btn">💬 WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="mapa-container reveal reveal-delay-1">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3165.5!2d-6.9458!3d37.2614!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sCalle+R%C3%A1bida+16%2C+Huelva!5e0!3m2!1ses!2ses!4v1700000000000!5m2!1ses!2ses"
+        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Ubicación Bar Tapería Entre Amigos, Huelva">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="footer-logo">Bar Tapería Entre Amigos</span>
+      <p class="footer-tagline">Cocina andaluza casera en el corazón de Huelva. Más de 900 reseñas positivas avalan nuestra pasión por la buena tapa.</p>
+      <div class="footer-socials">
+        <a href="#" class="footer-social" title="Instagram">📸</a>
+        <a href="#" class="footer-social" title="Facebook">📘</a>
+        <a href="https://wa.me/34600000000" class="footer-social" title="WhatsApp">💬</a>
+        <a href="#" class="footer-social" title="Google Maps">📍</a>
+      </div>
+    </div>
+
+    <div>
+      <p class="footer-col-title">Carta</p>
+      <ul class="footer-links">
+        <li><a href="#carta">Tapas clásicas</a></li>
+        <li><a href="#carta">Del mar</a></li>
+        <li><a href="#carta">Carnes</a></li>
+        <li><a href="#carta">Fritos</a></li>
+        <li><a href="#carta">Especiales de la casa</a></li>
+        <li><a href="#carta">Bebidas y vinos</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="footer-col-title">El bar</p>
+      <ul class="footer-links">
+        <li><a href="#historia">Nuestra historia</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#resenas">Opiniones</a></li>
+        <li><a href="#reservar">Reservar mesa</a></li>
+        <li><a href="#contacto">Cómo llegar</a></li>
+        <li><a href="#contacto">Horarios</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Bar Tapería Entre Amigos · Huelva · Todos los derechos reservados</p>
+    <p class="footer-made" style="color:rgba(255,255,255,0.2); font-size:0.72rem;">Diseño web premium · Huelva</p>
+  </div>
+</footer>
+
+<!-- ─── WHATSAPP ─── -->
+<a href="https://wa.me/34600000000?text=Hola,%20me%20gustaría%20reservar%20una%20mesa%20en%20Bar%20Entre%20Amigos" target="_blank" class="whatsapp-btn" title="Contactar por WhatsApp">
+  <span class="whatsapp-tooltip">¡Escríbenos!</span>
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="white"/>
+    <path d="M12.003 2.003a9.998 9.998 0 00-8.607 15.06L2 22l5.063-1.336a9.997 9.997 0 004.94 1.297h.004c5.515 0 9.997-4.481 9.997-9.996s-4.482-9.962-10.001-9.962zm0 18.32h-.003a8.31 8.31 0 01-4.236-1.158l-.303-.181-3.145.83.84-3.072-.198-.314a8.315 8.315 0 01-1.272-4.42c0-4.597 3.742-8.34 8.342-8.34a8.34 8.34 0 018.34 8.34c0 4.598-3.744 8.315-8.365 8.315z" fill="white"/>
+  </svg>
+</a>
+
+<script>
+  // NAV scroll
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Hero BG animation
+  window.addEventListener('load', () => {
+    document.getElementById('hero').classList.add('loaded');
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Platos filter
+  function filterPlatos(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.plato-card').forEach(card => {
+      const show = cat === 'todos' || card.dataset.cat === cat;
+      card.style.display = show ? 'block' : 'none';
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(16px)';
+      if (show) {
+        setTimeout(() => {
+          card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        }, 50);
+      }
+    });
+  }
+
+  // Reserva handler
+  function handleReserva() {
+    const btn = document.querySelector('.form-submit');
+    btn.textContent = '✓ Reserva enviada con éxito';
+    btn.style.background = '#2D8A5E';
+    setTimeout(() => {
+      btn.textContent = 'Confirmar reserva →';
+      btn.style.background = '';
+    }, 3000);
+  }
+
+  // Smooth nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      const target = document.querySelector(id);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
